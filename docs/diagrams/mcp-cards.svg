@@ -1,0 +1,106 @@
+<!-- Generated from mcp-request-flowcharts.dot with Graphviz. -->
+<svg width="780pt" height="372pt"
+ viewBox="0.00 0.00 780.42 371.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="page0,1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 358.96)">
+<title>mcp&#45;cards</title>
+<polygon fill="#ffffff" stroke="transparent" points="-12.96,12.96 -12.96,-358.96 767.46,-358.96 767.46,12.96 -12.96,12.96"/>
+<!-- start -->
+<g id="node1" class="node">
+<title>start</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M436,-346C436,-346 206,-346 206,-346 200,-346 194,-340 194,-334 194,-334 194,-322 194,-322 194,-316 200,-310 206,-310 206,-310 436,-310 436,-310 442,-310 448,-316 448,-322 448,-322 448,-334 448,-334 448,-340 442,-346 436,-346"/>
+<text text-anchor="middle" x="321" y="-324.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Карточка · тип задан инструментом</text>
+</g>
+<!-- read -->
+<g id="node2" class="node">
+<title>read</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M298.5,-284C298.5,-284 137.5,-284 137.5,-284 131.5,-284 125.5,-278 125.5,-272 125.5,-272 125.5,-260 125.5,-260 125.5,-254 131.5,-248 137.5,-248 137.5,-248 298.5,-248 298.5,-248 304.5,-248 310.5,-254 310.5,-260 310.5,-260 310.5,-272 310.5,-272 310.5,-278 304.5,-284 298.5,-284"/>
+<text text-anchor="middle" x="218" y="-262.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Чтение по типу карточки</text>
+</g>
+<!-- start&#45;&gt;read -->
+<g id="edge1" class="edge">
+<title>start&#45;&gt;read</title>
+<path fill="none" stroke="#52667c" d="M291.76,-309.97C279.91,-303.06 266.11,-295.03 253.67,-287.78"/>
+<polygon fill="#52667c" stroke="#52667c" points="254.6,-285.48 247.31,-284.08 252.13,-289.72 254.6,-285.48"/>
+</g>
+<!-- write -->
+<g id="node3" class="node">
+<title>write</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M531,-284C531,-284 375,-284 375,-284 369,-284 363,-278 363,-272 363,-272 363,-260 363,-260 363,-254 369,-248 375,-248 375,-248 531,-248 531,-248 537,-248 543,-254 543,-260 543,-260 543,-272 543,-272 543,-278 537,-284 531,-284"/>
+<text text-anchor="middle" x="453" y="-262.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">BEGIN · запись карточки</text>
+</g>
+<!-- start&#45;&gt;write -->
+<g id="edge2" class="edge">
+<title>start&#45;&gt;write</title>
+<path fill="none" stroke="#52667c" d="M358.47,-309.97C374.22,-302.81 392.65,-294.43 409.03,-286.99"/>
+<polygon fill="#52667c" stroke="#52667c" points="410.07,-289.2 415.43,-284.08 408.05,-284.74 410.07,-289.2"/>
+</g>
+<!-- read_ops -->
+<g id="node4" class="node">
+<title>read_ops</title>
+<path fill="#edf4fc" stroke="transparent" d="M308,-201C308,-201 12,-201 12,-201 6,-201 0,-195 0,-189 0,-189 0,-103 0,-103 0,-97 6,-91 12,-91 12,-91 308,-91 308,-91 314,-91 320,-97 320,-103 320,-103 320,-189 320,-189 320,-195 314,-201 308,-201"/>
+<polygon fill="#edf4fc" stroke="transparent" points="0,-91 0,-201 320,-201 320,-91 0,-91"/>
+<text text-anchor="start" x="10" y="-182.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">list</text>
+<text text-anchor="start" x="10" y="-170.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Вернуть ID и имя или название</text>
+<text text-anchor="start" x="10" y="-158.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">При отсутствии записей вернуть пустой список</text>
+<text text-anchor="start" x="10" y="-128.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">get</text>
+<text text-anchor="start" x="10" y="-116.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Найти по ID и типу</text>
+<text text-anchor="start" x="10" y="-104.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Вернуть полную карточку или NOT_FOUND</text>
+<polygon fill="#6b8aac" stroke="#6b8aac" points="0,-146 0,-146 320,-146 320,-146 0,-146"/>
+<polygon fill="none" stroke="#6b8aac" points="0,-91 0,-201 320,-201 320,-91 0,-91"/>
+</g>
+<!-- read&#45;&gt;read_ops -->
+<g id="edge3" class="edge">
+<title>read&#45;&gt;read_ops</title>
+<path fill="none" stroke="#52667c" d="M209.57,-247.84C204.23,-236.99 196.99,-222.25 189.68,-207.39"/>
+<polygon fill="#52667c" stroke="#52667c" points="191.84,-206.23 186.56,-201.03 187.45,-208.39 191.84,-206.23"/>
+</g>
+<!-- write_ops -->
+<g id="node5" class="node">
+<title>write_ops</title>
+<path fill="#edf4fc" stroke="transparent" d="M610.5,-222C610.5,-222 355.5,-222 355.5,-222 349.5,-222 343.5,-216 343.5,-210 343.5,-210 343.5,-82 343.5,-82 343.5,-76 349.5,-70 355.5,-70 355.5,-70 610.5,-70 610.5,-70 616.5,-70 622.5,-76 622.5,-82 622.5,-82 622.5,-210 622.5,-210 622.5,-216 616.5,-222 610.5,-222"/>
+<polygon fill="#edf4fc" stroke="transparent" points="343.5,-70 343.5,-222 622.5,-222 622.5,-70 343.5,-70"/>
+<text text-anchor="start" x="354" y="-203.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">create</text>
+<text text-anchor="start" x="354" y="-191.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Выдать ID и вставить строку</text>
+<text text-anchor="start" x="354" y="-161.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">update</text>
+<text text-anchor="start" x="354" y="-149.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Загрузить актуальную строку</text>
+<text text-anchor="start" x="354" y="-137.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Обновить только переданные поля</text>
+<text text-anchor="start" x="354" y="-107.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">delete</text>
+<text text-anchor="start" x="354" y="-95.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Проверить входящие и исходящие связи</text>
+<text text-anchor="start" x="390.5" y="-83.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Удалить карточку без связей</text>
+<polygon fill="#6b8aac" stroke="#6b8aac" points="344,-179 344,-179 623,-179 623,-179 344,-179"/>
+<polygon fill="#6b8aac" stroke="#6b8aac" points="344,-125 344,-125 623,-125 623,-125 344,-125"/>
+<polygon fill="none" stroke="#6b8aac" points="343.5,-70 343.5,-222 622.5,-222 622.5,-70 343.5,-70"/>
+</g>
+<!-- write&#45;&gt;write_ops -->
+<g id="edge4" class="edge">
+<title>write&#45;&gt;write_ops</title>
+<path fill="none" stroke="#52667c" d="M457.36,-247.84C458.74,-242.42 460.36,-236.04 462.11,-229.15"/>
+<polygon fill="#52667c" stroke="#52667c" points="464.55,-229.5 463.9,-222.11 459.8,-228.29 464.55,-229.5"/>
+</g>
+<!-- commit -->
+<g id="node6" class="node">
+<title>commit</title>
+<path fill="#e8f5ef" stroke="#49816b" d="M462.5,-40C462.5,-40 217.5,-40 217.5,-40 211.5,-40 205.5,-34 205.5,-28 205.5,-28 205.5,-16 205.5,-16 205.5,-10 211.5,-4 217.5,-4 217.5,-4 462.5,-4 462.5,-4 468.5,-4 474.5,-10 474.5,-16 474.5,-16 474.5,-28 474.5,-28 474.5,-34 468.5,-40 462.5,-40"/>
+<text text-anchor="middle" x="340" y="-18.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">COMMIT → карточка или удалённый ID</text>
+</g>
+<!-- write_ops&#45;&gt;commit -->
+<g id="edge5" class="edge">
+<title>write_ops&#45;&gt;commit</title>
+<path fill="none" stroke="#52667c" d="M394.88,-69.82C384.32,-60.82 374.28,-52.25 365.74,-44.96"/>
+<polygon fill="#52667c" stroke="#52667c" points="367,-42.81 360.08,-40.13 363.82,-46.54 367,-42.81"/>
+</g>
+<!-- failure -->
+<g id="node7" class="node">
+<title>failure</title>
+<path fill="#fff1ec" stroke="#b87966" d="M742.5,-44C742.5,-44 509.5,-44 509.5,-44 503.5,-44 497.5,-38 497.5,-32 497.5,-32 497.5,-12 497.5,-12 497.5,-6 503.5,0 509.5,0 509.5,0 742.5,0 742.5,0 748.5,0 754.5,-6 754.5,-12 754.5,-12 754.5,-32 754.5,-32 754.5,-38 748.5,-44 742.5,-44"/>
+<text text-anchor="middle" x="626" y="-25.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Откат · NOT_FOUND</text>
+<text text-anchor="middle" x="626" y="-12.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">или ENTITY_HAS_LINKS при удалении</text>
+</g>
+<!-- write_ops&#45;&gt;failure -->
+<g id="edge6" class="edge">
+<title>write_ops&#45;&gt;failure</title>
+<path fill="none" stroke="#52667c" d="M571.12,-69.82C579.82,-62.4 588.18,-55.27 595.63,-48.91"/>
+<polygon fill="#52667c" stroke="#52667c" points="597.41,-50.61 601.14,-44.21 594.23,-46.89 597.41,-50.61"/>
+</g>
+</g>
+</svg>

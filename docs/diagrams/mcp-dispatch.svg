@@ -1,0 +1,137 @@
+<!-- Generated from mcp-request-flowcharts.dot with Graphviz. -->
+<svg width="696pt" height="384pt"
+ viewBox="0.00 0.00 695.92 383.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 370.96)">
+<title>mcp&#45;dispatch</title>
+<polygon fill="#ffffff" stroke="transparent" points="-12.96,12.96 -12.96,-370.96 682.96,-370.96 682.96,12.96 -12.96,12.96"/>
+<!-- call -->
+<g id="node1" class="node">
+<title>call</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M616,-358C616,-358 442,-358 442,-358 436,-358 430,-352 430,-346 430,-346 430,-334 430,-334 430,-328 436,-322 442,-322 442,-322 616,-322 616,-322 622,-322 628,-328 628,-334 628,-334 628,-346 628,-346 628,-352 622,-358 616,-358"/>
+<text text-anchor="middle" x="529" y="-336.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">tools/call · имя и аргументы</text>
+</g>
+<!-- valid -->
+<g id="node2" class="node">
+<title>valid</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M627,-293C627,-293 431,-293 431,-293 425,-293 419,-287 419,-281 419,-281 419,-261 419,-261 419,-255 425,-249 431,-249 431,-249 627,-249 627,-249 633,-249 639,-255 639,-261 639,-261 639,-281 639,-281 639,-287 633,-293 627,-293"/>
+<text text-anchor="middle" x="529" y="-274.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Проверить схему аргументов</text>
+<text text-anchor="middle" x="529" y="-261.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">и запомнить переданные поля</text>
+</g>
+<!-- call&#45;&gt;valid -->
+<g id="edge1" class="edge">
+<title>call&#45;&gt;valid</title>
+<path fill="none" stroke="#52667c" d="M529,-321.75C529,-315.23 529,-307.64 529,-300.37"/>
+<polygon fill="#52667c" stroke="#52667c" points="531.45,-300.27 529,-293.27 526.55,-300.27 531.45,-300.27"/>
+</g>
+<!-- auth -->
+<g id="node3" class="node">
+<title>auth</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M553.5,-210C553.5,-210 340.5,-210 340.5,-210 334.5,-210 328.5,-204 328.5,-198 328.5,-198 328.5,-178 328.5,-178 328.5,-172 334.5,-166 340.5,-166 340.5,-166 553.5,-166 553.5,-166 559.5,-166 565.5,-172 565.5,-178 565.5,-178 565.5,-198 565.5,-198 565.5,-204 559.5,-210 553.5,-210"/>
+<text text-anchor="middle" x="447" y="-191.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Проверить решение владельца,</text>
+<text text-anchor="middle" x="447" y="-178.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">если оно выражено в аргументах</text>
+</g>
+<!-- valid&#45;&gt;auth -->
+<g id="edge2" class="edge">
+<title>valid&#45;&gt;auth</title>
+<path fill="none" stroke="#52667c" d="M507.46,-248.72C497.1,-238.49 484.58,-226.12 473.63,-215.31"/>
+<polygon fill="#52667c" stroke="#52667c" points="475.1,-213.32 468.4,-210.14 471.66,-216.8 475.1,-213.32"/>
+<text text-anchor="middle" x="532" y="-227" font-family="DejaVu Sans" font-size="10.00" fill="#344e69">Ввод допустим</text>
+</g>
+<!-- failure -->
+<g id="node7" class="node">
+<title>failure</title>
+<path fill="#fff1ec" stroke="#b87966" d="M658,-44C658,-44 426,-44 426,-44 420,-44 414,-38 414,-32 414,-32 414,-12 414,-12 414,-6 420,0 426,0 426,0 658,0 658,0 664,0 670,-6 670,-12 670,-12 670,-32 670,-32 670,-38 664,-44 658,-44"/>
+<text text-anchor="middle" x="542" y="-25.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Ошибка MCP</text>
+<text text-anchor="middle" x="542" y="-12.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Код по отказу или ограничению SQL</text>
+</g>
+<!-- valid&#45;&gt;failure -->
+<g id="edge3" class="edge">
+<title>valid&#45;&gt;failure</title>
+<path fill="none" stroke="#52667c" d="M566.32,-248.72C570.61,-244.72 574.38,-240.15 577,-235 607.81,-174.4 577.01,-92.64 556.71,-50.56"/>
+<polygon fill="#52667c" stroke="#52667c" points="558.85,-49.35 553.56,-44.15 554.45,-51.52 558.85,-49.35"/>
+<text text-anchor="middle" x="626" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#344e69">Ошибка входа</text>
+</g>
+<!-- read -->
+<g id="node4" class="node">
+<title>read</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M490,-127C490,-127 362,-127 362,-127 356,-127 350,-121 350,-115 350,-115 350,-95 350,-95 350,-89 356,-83 362,-83 362,-83 490,-83 490,-83 496,-83 502,-89 502,-95 502,-95 502,-115 502,-115 502,-121 496,-127 490,-127"/>
+<text text-anchor="middle" x="426" y="-108.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Чтение</text>
+<text text-anchor="middle" x="426" y="-95.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Единый снимок SQL</text>
+</g>
+<!-- auth&#45;&gt;read -->
+<g id="edge4" class="edge">
+<title>auth&#45;&gt;read</title>
+<path fill="none" stroke="#52667c" d="M441.48,-165.72C438.97,-156.04 435.97,-144.47 433.28,-134.09"/>
+<polygon fill="#52667c" stroke="#52667c" points="435.61,-133.3 431.48,-127.14 430.87,-134.53 435.61,-133.3"/>
+<text text-anchor="middle" x="457.5" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#344e69">Чтение</text>
+</g>
+<!-- write -->
+<g id="node5" class="node">
+<title>write</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M318.5,-127C318.5,-127 51.5,-127 51.5,-127 45.5,-127 39.5,-121 39.5,-115 39.5,-115 39.5,-95 39.5,-95 39.5,-89 45.5,-83 51.5,-83 51.5,-83 318.5,-83 318.5,-83 324.5,-83 330.5,-89 330.5,-95 330.5,-95 330.5,-115 330.5,-115 330.5,-121 324.5,-127 318.5,-127"/>
+<text text-anchor="middle" x="185" y="-108.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Запись</text>
+<text text-anchor="middle" x="185" y="-95.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">BEGIN → проверки и изменения → COMMIT</text>
+</g>
+<!-- auth&#45;&gt;write -->
+<g id="edge5" class="edge">
+<title>auth&#45;&gt;write</title>
+<path fill="none" stroke="#52667c" d="M378.85,-165.93C342.45,-154.68 297.57,-140.8 260.16,-129.24"/>
+<polygon fill="#52667c" stroke="#52667c" points="260.68,-126.83 253.27,-127.11 259.23,-131.51 260.68,-126.83"/>
+<text text-anchor="middle" x="351" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#344e69">Запись</text>
+</g>
+<!-- auth&#45;&gt;failure -->
+<g id="edge6" class="edge">
+<title>auth&#45;&gt;failure</title>
+<path fill="none" stroke="#52667c" d="M476.32,-165.85C488.91,-155.42 502.8,-141.9 512,-127 526.37,-103.73 534.1,-73.3 538.09,-51.38"/>
+<polygon fill="#52667c" stroke="#52667c" points="540.54,-51.6 539.3,-44.29 535.71,-50.78 540.54,-51.6"/>
+<text text-anchor="middle" x="545.5" y="-102.5" font-family="DejaVu Sans" font-size="10.00" fill="#344e69">Отказ</text>
+</g>
+<!-- success -->
+<g id="node6" class="node">
+<title>success</title>
+<path fill="#e8f5ef" stroke="#49816b" d="M382,-40C382,-40 284,-40 284,-40 278,-40 272,-34 272,-28 272,-28 272,-16 272,-16 272,-10 278,-4 284,-4 284,-4 382,-4 382,-4 388,-4 394,-10 394,-16 394,-16 394,-28 394,-28 394,-34 388,-40 382,-40"/>
+<text text-anchor="middle" x="333" y="-18.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Успех · данные</text>
+</g>
+<!-- read&#45;&gt;success -->
+<g id="edge7" class="edge">
+<title>read&#45;&gt;success</title>
+<path fill="none" stroke="#52667c" d="M417.12,-82.56C412.86,-74.15 407.12,-64.89 400,-58 394.44,-52.62 387.89,-47.86 381.09,-43.73"/>
+<polygon fill="#52667c" stroke="#52667c" points="382.1,-41.48 374.81,-40.1 379.65,-45.72 382.1,-41.48"/>
+</g>
+<!-- read&#45;&gt;failure -->
+<g id="edge8" class="edge">
+<title>read&#45;&gt;failure</title>
+<path fill="none" stroke="#52667c" d="M456.17,-82.93C471.36,-72.33 489.88,-59.39 505.83,-48.26"/>
+<polygon fill="#52667c" stroke="#52667c" points="507.24,-50.26 511.57,-44.25 504.43,-46.25 507.24,-50.26"/>
+<text text-anchor="middle" x="505.5" y="-61" font-family="DejaVu Sans" font-size="10.00" fill="#344e69">Отказ</text>
+</g>
+<!-- write&#45;&gt;success -->
+<g id="edge9" class="edge">
+<title>write&#45;&gt;success</title>
+<path fill="none" stroke="#52667c" d="M223.5,-82.93C245.64,-70.81 273.33,-55.66 295.33,-43.62"/>
+<polygon fill="#52667c" stroke="#52667c" points="296.7,-45.66 301.67,-40.15 294.35,-41.36 296.7,-45.66"/>
+<text text-anchor="middle" x="294" y="-61" font-family="DejaVu Sans" font-size="10.00" fill="#344e69">Фиксация</text>
+</g>
+<!-- write&#45;&gt;failure -->
+<g id="edge10" class="edge">
+<title>write&#45;&gt;failure</title>
+<path fill="none" stroke="#52667c" d="M277.87,-82.93C328.38,-71.47 390.89,-57.28 442.42,-45.59"/>
+<polygon fill="#52667c" stroke="#52667c" points="443.01,-47.97 449.29,-44.04 441.92,-43.19 443.01,-47.97"/>
+<text text-anchor="middle" x="401" y="-61" font-family="DejaVu Sans" font-size="10.00" fill="#344e69">Откат</text>
+</g>
+<!-- unknown -->
+<g id="node8" class="node">
+<title>unknown</title>
+<path fill="#fff1ec" stroke="#b87966" d="M240,-44C240,-44 12,-44 12,-44 6,-44 0,-38 0,-32 0,-32 0,-12 0,-12 0,-6 6,0 12,0 12,0 240,0 240,0 246,0 252,-6 252,-12 252,-12 252,-32 252,-32 252,-38 246,-44 240,-44"/>
+<text text-anchor="middle" x="126" y="-25.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Исход COMMIT неизвестен</text>
+<text text-anchor="middle" x="126" y="-12.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Сверить состояние перед повтором</text>
+</g>
+<!-- write&#45;&gt;unknown -->
+<g id="edge11" class="edge">
+<title>write&#45;&gt;unknown</title>
+<path fill="none" stroke="#52667c" d="M144.49,-82.88C139.65,-78.86 135.27,-74.24 132,-69 128.75,-63.8 126.9,-57.62 125.91,-51.5"/>
+<polygon fill="#52667c" stroke="#52667c" points="128.33,-51.09 125.11,-44.41 123.46,-51.65 128.33,-51.09"/>
+<text text-anchor="middle" x="186" y="-61" font-family="DejaVu Sans" font-size="10.00" fill="#344e69">Нет подтверждения</text>
+</g>
+</g>
+</svg>

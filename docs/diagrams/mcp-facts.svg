@@ -1,0 +1,100 @@
+<!-- Generated from mcp-request-flowcharts.dot with Graphviz. -->
+<svg width="728pt" height="372pt"
+ viewBox="0.00 0.00 728.42 371.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="page0,1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 358.96)">
+<title>mcp&#45;facts</title>
+<polygon fill="#ffffff" stroke="transparent" points="-12.96,12.96 -12.96,-358.96 715.46,-358.96 715.46,12.96 -12.96,12.96"/>
+<!-- start -->
+<g id="node1" class="node">
+<title>start</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M421,-346C421,-346 247,-346 247,-346 241,-346 235,-340 235,-334 235,-334 235,-322 235,-322 235,-316 241,-310 247,-310 247,-310 421,-310 421,-310 427,-310 433,-316 433,-322 433,-322 433,-334 433,-334 433,-340 427,-346 421,-346"/>
+<text text-anchor="middle" x="334" y="-324.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Документы и утверждения</text>
+</g>
+<!-- read -->
+<g id="node2" class="node">
+<title>read</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M299,-284C299,-284 251,-284 251,-284 245,-284 239,-278 239,-272 239,-272 239,-260 239,-260 239,-254 245,-248 251,-248 251,-248 299,-248 299,-248 305,-248 311,-254 311,-260 311,-260 311,-272 311,-272 311,-278 305,-284 299,-284"/>
+<text text-anchor="middle" x="275" y="-262.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Чтение</text>
+</g>
+<!-- start&#45;&gt;read -->
+<g id="edge1" class="edge">
+<title>start&#45;&gt;read</title>
+<path fill="none" stroke="#52667c" d="M317.25,-309.97C310.95,-303.56 303.69,-296.18 296.99,-289.36"/>
+<polygon fill="#52667c" stroke="#52667c" points="298.65,-287.56 292,-284.28 295.16,-290.99 298.65,-287.56"/>
+</g>
+<!-- write -->
+<g id="node3" class="node">
+<title>write</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M501,-284C501,-284 407,-284 407,-284 401,-284 395,-278 395,-272 395,-272 395,-260 395,-260 395,-254 401,-248 407,-248 407,-248 501,-248 501,-248 507,-248 513,-254 513,-260 513,-260 513,-272 513,-272 513,-278 507,-284 501,-284"/>
+<text text-anchor="middle" x="454" y="-262.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">BEGIN · запись</text>
+</g>
+<!-- start&#45;&gt;write -->
+<g id="edge2" class="edge">
+<title>start&#45;&gt;write</title>
+<path fill="none" stroke="#52667c" d="M368.07,-309.97C382.13,-302.94 398.54,-294.73 413.23,-287.38"/>
+<polygon fill="#52667c" stroke="#52667c" points="414.68,-289.4 419.85,-284.08 412.49,-285.01 414.68,-289.4"/>
+</g>
+<!-- read_ops -->
+<g id="node4" class="node">
+<title>read_ops</title>
+<path fill="#edf4fc" stroke="transparent" d="M294,-191C294,-191 12,-191 12,-191 6,-191 0,-185 0,-179 0,-179 0,-105 0,-105 0,-99 6,-93 12,-93 12,-93 294,-93 294,-93 300,-93 306,-99 306,-105 306,-105 306,-179 306,-179 306,-185 300,-191 294,-191"/>
+<polygon fill="#edf4fc" stroke="transparent" points="0,-93 0,-191 306,-191 306,-93 0,-93"/>
+<text text-anchor="start" x="10" y="-172.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">get_document</text>
+<text text-anchor="start" x="106" y="-172.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46"> · найти по ID</text>
+<text text-anchor="start" x="10" y="-160.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">list_documents</text>
+<text text-anchor="start" x="112" y="-160.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46"> · вернуть список</text>
+<text text-anchor="start" x="10" y="-130.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">get_fact</text>
+<text text-anchor="start" x="65" y="-130.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46"> · найти по ID</text>
+<text text-anchor="start" x="10" y="-118.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">list_facts</text>
+<text text-anchor="start" x="71" y="-118.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46"> · выбрать по субъекту</text>
+<text text-anchor="start" x="10" y="-106.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Вернуть ссылки, основание и matchesCurrent</text>
+<polygon fill="#6b8aac" stroke="#6b8aac" points="0,-148 0,-148 306,-148 306,-148 0,-148"/>
+<polygon fill="none" stroke="#6b8aac" points="0,-93 0,-191 306,-191 306,-93 0,-93"/>
+</g>
+<!-- read&#45;&gt;read_ops -->
+<g id="edge3" class="edge">
+<title>read&#45;&gt;read_ops</title>
+<path fill="none" stroke="#52667c" d="M257.78,-247.78C244.33,-234.33 224.88,-214.88 206.38,-196.38"/>
+<polygon fill="#52667c" stroke="#52667c" points="207.88,-194.41 201.2,-191.2 204.41,-197.88 207.88,-194.41"/>
+</g>
+<!-- write_ops -->
+<g id="node5" class="node">
+<title>write_ops</title>
+<path fill="#edf4fc" stroke="transparent" d="M690.5,-222C690.5,-222 341.5,-222 341.5,-222 335.5,-222 329.5,-216 329.5,-210 329.5,-210 329.5,-74 329.5,-74 329.5,-68 335.5,-62 341.5,-62 341.5,-62 690.5,-62 690.5,-62 696.5,-62 702.5,-68 702.5,-74 702.5,-74 702.5,-210 702.5,-210 702.5,-216 696.5,-222 690.5,-222"/>
+<polygon fill="#edf4fc" stroke="transparent" points="329.5,-62 329.5,-222 702.5,-222 702.5,-62 329.5,-62"/>
+<text text-anchor="start" x="340" y="-203.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">create_document</text>
+<text text-anchor="start" x="457" y="-203.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46"> · выдать ID, записать библиографию</text>
+<text text-anchor="start" x="340" y="-172.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">create_fact</text>
+<text text-anchor="start" x="416" y="-172.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46"> · проверить субъект и привязку</text>
+<text text-anchor="start" x="378.5" y="-160.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Выдать ID и начальную ревизию</text>
+<text text-anchor="start" x="340" y="-130.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">update_fact</text>
+<text text-anchor="start" x="420" y="-130.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46"> · сверить итоговую привязку</text>
+<text text-anchor="start" x="340" y="-118.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">При смене содержания или привязки снять прежнее</text>
+<text text-anchor="start" x="382" y="-106.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">основание и ссылки, повысить ревизию</text>
+<text text-anchor="start" x="340" y="-76.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">delete_fact</text>
+<text text-anchor="start" x="416" y="-76.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46"> · удалить основание, ссылки и факт</text>
+<polygon fill="#6b8aac" stroke="#6b8aac" points="330,-190 330,-190 703,-190 703,-190 330,-190"/>
+<polygon fill="#6b8aac" stroke="#6b8aac" points="330,-148 330,-148 703,-148 703,-148 330,-148"/>
+<polygon fill="#6b8aac" stroke="#6b8aac" points="330,-94 330,-94 703,-94 703,-94 330,-94"/>
+<polygon fill="none" stroke="#6b8aac" points="329.5,-62 329.5,-222 702.5,-222 702.5,-62 329.5,-62"/>
+</g>
+<!-- write&#45;&gt;write_ops -->
+<g id="edge4" class="edge">
+<title>write&#45;&gt;write_ops</title>
+<path fill="none" stroke="#52667c" d="M462.75,-247.78C465.54,-242.3 468.83,-235.82 472.39,-228.82"/>
+<polygon fill="#52667c" stroke="#52667c" points="474.74,-229.6 475.73,-222.25 470.37,-227.38 474.74,-229.6"/>
+</g>
+<!-- commit -->
+<g id="node6" class="node">
+<title>commit</title>
+<path fill="#e8f5ef" stroke="#49816b" d="M630.5,-36C630.5,-36 401.5,-36 401.5,-36 395.5,-36 389.5,-30 389.5,-24 389.5,-24 389.5,-12 389.5,-12 389.5,-6 395.5,0 401.5,0 401.5,0 630.5,0 630.5,0 636.5,0 642.5,-6 642.5,-12 642.5,-12 642.5,-24 642.5,-24 642.5,-30 636.5,-36 630.5,-36"/>
+<text text-anchor="middle" x="516" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">COMMIT → запись или удалённый ID</text>
+</g>
+<!-- write_ops&#45;&gt;commit -->
+<g id="edge5" class="edge">
+<title>write_ops&#45;&gt;commit</title>
+<path fill="none" stroke="#52667c" d="M516,-61.67C516,-55.16 516,-48.96 516,-43.4"/>
+<polygon fill="#52667c" stroke="#52667c" points="518.45,-43.25 516,-36.25 513.55,-43.25 518.45,-43.25"/>
+</g>
+</g>
+</svg>
