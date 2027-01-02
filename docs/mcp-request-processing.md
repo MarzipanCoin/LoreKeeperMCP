@@ -2,6 +2,8 @@
 
 Алгоритмы описывают путь от аргументов MCP до результата чтения или фиксации записи в SQL. Поля и логические таблицы взяты из [модели данных v1](lore-data-model.md), опубликованной в `main` на `ae16558`. Шаги с пометкой **предложение** задают рабочий вариант для реализации и ревью. [MAR-12](https://linear.app/marzipan-coin/issue/MAR-12/opisat-algoritmy-obrabotki-zaprosov-mcp-v-lorekeepermcp) · [MAR-3](https://linear.app/marzipan-coin/issue/MAR-3/sproektirovat-model-dannyh-lora)
 
+Порядок шагов, ветки ошибок и границы транзакций показаны в [алгоритмических схемах вызовов MCP](mcp-request-flowcharts.md).
+
 ## 1. Границы реализации
 
 | Задача | Алгоритмы для реализации |

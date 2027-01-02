@@ -1,0 +1,166 @@
+// Generate one SVG per graph with dot -Tsvg. Graph names match the SVG basenames.
+digraph "mcp-dispatch" {
+    graph [bgcolor="#ffffff", pad=0.18, ranksep=0.38, nodesep=0.28]
+    node [shape=box, style="rounded,filled", fillcolor="#edf4fc", color="#6b8aac", fontname="DejaVu Sans", fontsize=12, fontcolor="#172e46", margin="0.18,0.12"]
+    edge [color="#52667c", fontname="DejaVu Sans", fontsize=10, fontcolor="#344e69", arrowsize=0.7]
+
+    call [label="tools/call · имя и аргументы"]
+    valid [label="Проверить схему аргументов\nи запомнить переданные поля"]
+    auth [label="Проверить решение владельца,\nесли оно выражено в аргументах"]
+    read [label="Чтение\nЕдиный снимок SQL"]
+    write [label="Запись\nBEGIN → проверки и изменения → COMMIT"]
+    success [label="Успех · данные", fillcolor="#e8f5ef", color="#49816b"]
+    failure [label="Ошибка MCP\nКод по отказу или ограничению SQL", fillcolor="#fff1ec", color="#b87966"]
+    unknown [label="Исход COMMIT неизвестен\nСверить состояние перед повтором", fillcolor="#fff1ec", color="#b87966"]
+
+    call -> valid
+    valid -> auth [label="Ввод допустим"]
+    valid -> failure [label="Ошибка входа"]
+    auth -> read [label="Чтение"]
+    auth -> write [label="Запись"]
+    auth -> failure [label="Отказ"]
+    read -> success
+    read -> failure [label="Отказ"]
+    write -> success [label="Фиксация"]
+    write -> failure [label="Откат"]
+    write -> unknown [label="Нет подтверждения"]
+    { rank=same; read; write }
+    { rank=same; failure; success; unknown }
+}
+
+digraph "mcp-cards" {
+    graph [bgcolor="#ffffff", pad=0.18, ranksep=0.36, nodesep=0.32, ordering=out]
+    node [shape=box, style="rounded,filled", fillcolor="#edf4fc", color="#6b8aac", fontname="DejaVu Sans", fontsize=12, fontcolor="#172e46", margin="0.18,0.12"]
+    edge [color="#52667c", fontname="DejaVu Sans", fontsize=10, fontcolor="#344e69", arrowsize=0.7]
+
+    start [label="Карточка · тип задан инструментом"]
+    read [label="Чтение по типу карточки"]
+    write [label="BEGIN · запись карточки"]
+    read_ops [shape=plain, label=<
+        <TABLE BORDER="1" COLOR="#6b8aac" BGCOLOR="#edf4fc" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9">
+            <TR><TD ALIGN="LEFT"><B>list</B><BR ALIGN="LEFT"/>Вернуть ID и имя или название<BR ALIGN="LEFT"/>При отсутствии записей вернуть пустой список</TD></TR>
+            <HR/>
+            <TR><TD ALIGN="LEFT"><B>get</B><BR ALIGN="LEFT"/>Найти по ID и типу<BR ALIGN="LEFT"/>Вернуть полную карточку или NOT_FOUND</TD></TR>
+        </TABLE>>]
+    write_ops [shape=plain, label=<
+        <TABLE BORDER="1" COLOR="#6b8aac" BGCOLOR="#edf4fc" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9">
+            <TR><TD ALIGN="LEFT"><B>create</B><BR ALIGN="LEFT"/>Выдать ID и вставить строку</TD></TR>
+            <HR/>
+            <TR><TD ALIGN="LEFT"><B>update</B><BR ALIGN="LEFT"/>Загрузить актуальную строку<BR ALIGN="LEFT"/>Обновить только переданные поля</TD></TR>
+            <HR/>
+            <TR><TD ALIGN="LEFT"><B>delete</B><BR ALIGN="LEFT"/>Проверить входящие и исходящие связи<BR ALIGN="LEFT"/>Удалить карточку без связей</TD></TR>
+        </TABLE>>]
+    commit [label="COMMIT → карточка или удалённый ID", fillcolor="#e8f5ef", color="#49816b"]
+    failure [label="Откат · NOT_FOUND\nили ENTITY_HAS_LINKS при удалении", fillcolor="#fff1ec", color="#b87966"]
+
+    start -> read
+    start -> write
+    read -> read_ops
+    write -> write_ops
+    write_ops -> commit
+    write_ops -> failure
+    { rank=same; read; write }
+    { rank=same; read_ops; write_ops }
+    { rank=same; commit; failure }
+}
+
+digraph "mcp-links" {
+    graph [bgcolor="#ffffff", pad=0.18, ranksep=0.36, nodesep=0.32, ordering=out]
+    node [shape=box, style="rounded,filled", fillcolor="#edf4fc", color="#6b8aac", fontname="DejaVu Sans", fontsize=12, fontcolor="#172e46", margin="0.18,0.12"]
+    edge [color="#52667c", fontname="DejaVu Sans", fontsize=10, fontcolor="#344e69", arrowsize=0.7]
+
+    start [label="Направленная связь"]
+    read [label="Чтение"]
+    write [label="BEGIN · запись"]
+    read_ops [shape=plain, label=<
+        <TABLE BORDER="1" COLOR="#6b8aac" BGCOLOR="#edf4fc" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9">
+            <TR><TD ALIGN="LEFT"><B>get_link</B><BR ALIGN="LEFT"/>Вернуть связь по ID</TD></TR>
+            <HR/>
+            <TR><TD ALIGN="LEFT"><B>search_links</B><BR ALIGN="LEFT"/>Проверить исходную карточку<BR ALIGN="LEFT"/>Выбрать связи с обоих концов<BR ALIGN="LEFT"/>Убрать повтор по ID и применить роль</TD></TR>
+        </TABLE>>]
+    write_ops [shape=plain, label=<
+        <TABLE BORDER="1" COLOR="#6b8aac" BGCOLOR="#edf4fc" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9">
+            <TR><TD ALIGN="LEFT"><B>create_link</B> · новый кортеж и ID<BR ALIGN="LEFT"/><B>update_link</B> · итоговый кортеж и прежний ID<BR ALIGN="LEFT"/>Проверить пару, оба конца и точный дубль<BR ALIGN="LEFT"/>Записать с ограничениями SQL</TD></TR>
+            <HR/>
+            <TR><TD ALIGN="LEFT"><B>delete_link</B><BR ALIGN="LEFT"/>Найти и удалить связь</TD></TR>
+        </TABLE>>]
+    direction [label="Связь или список\nв исходном направлении", fillcolor="#e8f5ef", color="#49816b"]
+    commit [label="COMMIT → связь или удалённый ID", fillcolor="#e8f5ef", color="#49816b"]
+
+    start -> read
+    start -> write
+    read -> read_ops
+    write -> write_ops
+    read_ops -> direction
+    write_ops -> commit
+    { rank=same; read; write }
+    { rank=same; read_ops; write_ops }
+    { rank=same; direction; commit }
+}
+
+digraph "mcp-facts" {
+    graph [bgcolor="#ffffff", pad=0.18, ranksep=0.36, nodesep=0.32, ordering=out]
+    node [shape=box, style="rounded,filled", fillcolor="#edf4fc", color="#6b8aac", fontname="DejaVu Sans", fontsize=12, fontcolor="#172e46", margin="0.18,0.12"]
+    edge [color="#52667c", fontname="DejaVu Sans", fontsize=10, fontcolor="#344e69", arrowsize=0.7]
+
+    start [label="Документы и утверждения"]
+    read [label="Чтение"]
+    write [label="BEGIN · запись"]
+    read_ops [shape=plain, label=<
+        <TABLE BORDER="1" COLOR="#6b8aac" BGCOLOR="#edf4fc" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9">
+            <TR><TD ALIGN="LEFT"><B>get_document</B> · найти по ID<BR ALIGN="LEFT"/><B>list_documents</B> · вернуть список</TD></TR>
+            <HR/>
+            <TR><TD ALIGN="LEFT"><B>get_fact</B> · найти по ID<BR ALIGN="LEFT"/><B>list_facts</B> · выбрать по субъекту<BR ALIGN="LEFT"/>Вернуть ссылки, основание и matchesCurrent</TD></TR>
+        </TABLE>>]
+    write_ops [shape=plain, label=<
+        <TABLE BORDER="1" COLOR="#6b8aac" BGCOLOR="#edf4fc" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9">
+            <TR><TD ALIGN="LEFT"><B>create_document</B> · выдать ID, записать библиографию</TD></TR>
+            <HR/>
+            <TR><TD ALIGN="LEFT"><B>create_fact</B> · проверить субъект и привязку<BR ALIGN="LEFT"/>Выдать ID и начальную ревизию</TD></TR>
+            <HR/>
+            <TR><TD ALIGN="LEFT"><B>update_fact</B> · сверить итоговую привязку<BR ALIGN="LEFT"/>При смене содержания или привязки снять прежнее<BR ALIGN="LEFT"/>основание и ссылки, повысить ревизию</TD></TR>
+            <HR/>
+            <TR><TD ALIGN="LEFT"><B>delete_fact</B> · удалить основание, ссылки и факт</TD></TR>
+        </TABLE>>]
+    commit [label="COMMIT → запись или удалённый ID", fillcolor="#e8f5ef", color="#49816b"]
+
+    start -> read
+    start -> write
+    read -> read_ops
+    write -> write_ops
+    write_ops -> commit
+    { rank=same; read; write }
+    { rank=same; read_ops; write_ops }
+}
+
+digraph "mcp-evidence" {
+    graph [bgcolor="#ffffff", pad=0.18, ranksep=0.36, nodesep=0.32, ordering=out]
+    node [shape=box, style="rounded,filled", fillcolor="#edf4fc", color="#6b8aac", fontname="DejaVu Sans", fontsize=12, fontcolor="#172e46", margin="0.18,0.12"]
+    edge [color="#52667c", fontname="DejaVu Sans", fontsize=10, fontcolor="#344e69", arrowsize=0.7]
+
+    input [label="Ссылка или основание\nДля set_fact_basis проверить решение владельца"]
+    lock [label="BEGIN · защитить утверждение и субъект"]
+    revision [label="Проверить expectedRevision\nи актуальность привязки"]
+    stale [label="При устаревании → FACT_CHANGED", fillcolor="#fff1ec", color="#b87966"]
+    checked [shape=plain, label=<
+        <TABLE BORDER="1" COLOR="#6b8aac" BGCOLOR="#edf4fc" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9">
+            <TR><TD ALIGN="LEFT"><B>add_fact_evidence</B><BR ALIGN="LEFT"/>Найти документ и вставить ссылку</TD></TR>
+            <HR/>
+            <TR><TD ALIGN="LEFT"><B>set_fact_basis</B><BR ALIGN="LEFT"/>Документ → проверить принадлежность ссылки<BR ALIGN="LEFT"/>Подтверждение → записать решение владельца<BR ALIGN="LEFT"/>null → снять основание</TD></TR>
+        </TABLE>>]
+    remove [label="remove_fact_evidence\nПроверить принадлежность\nУдалить ссылку, если она не выбрана"]
+    selected [label="Ссылка уже выбрана\nEVIDENCE_SELECTED", fillcolor="#fff1ec", color="#b87966"]
+    commit [label="COMMIT → ссылка, удалённый ID или утверждение", fillcolor="#e8f5ef", color="#49816b"]
+
+    input -> lock
+    lock -> revision [label="Добавление или решение"]
+    lock -> remove [label="Удаление"]
+    revision -> checked [label="Допустимо"]
+    revision -> stale [label="Отказ", minlen=2]
+    checked -> commit
+    remove -> commit
+    remove -> selected [label="Отказ"]
+    { rank=same; revision; remove }
+    { rank=same; checked; selected }
+    { rank=same; stale; commit }
+}

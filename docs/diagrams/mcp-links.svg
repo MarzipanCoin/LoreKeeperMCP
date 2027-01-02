@@ -1,0 +1,105 @@
+<!-- Generated from mcp-request-flowcharts.dot with Graphviz. -->
+<svg width="618pt" height="330pt"
+ viewBox="0.00 0.00 618.42 329.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="page0,1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 316.96)">
+<title>mcp&#45;links</title>
+<polygon fill="#ffffff" stroke="transparent" points="-12.96,12.96 -12.96,-316.96 605.46,-316.96 605.46,12.96 -12.96,12.96"/>
+<!-- start -->
+<g id="node1" class="node">
+<title>start</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M351,-304C351,-304 219,-304 219,-304 213,-304 207,-298 207,-292 207,-292 207,-280 207,-280 207,-274 213,-268 219,-268 219,-268 351,-268 351,-268 357,-268 363,-274 363,-280 363,-280 363,-292 363,-292 363,-298 357,-304 351,-304"/>
+<text text-anchor="middle" x="285" y="-282.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Направленная связь</text>
+</g>
+<!-- read -->
+<g id="node2" class="node">
+<title>read</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M250,-242C250,-242 202,-242 202,-242 196,-242 190,-236 190,-230 190,-230 190,-218 190,-218 190,-212 196,-206 202,-206 202,-206 250,-206 250,-206 256,-206 262,-212 262,-218 262,-218 262,-230 262,-230 262,-236 256,-242 250,-242"/>
+<text text-anchor="middle" x="226" y="-220.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Чтение</text>
+</g>
+<!-- start&#45;&gt;read -->
+<g id="edge1" class="edge">
+<title>start&#45;&gt;read</title>
+<path fill="none" stroke="#52667c" d="M268.25,-267.97C261.95,-261.56 254.69,-254.18 247.99,-247.36"/>
+<polygon fill="#52667c" stroke="#52667c" points="249.65,-245.56 243,-242.28 246.16,-248.99 249.65,-245.56"/>
+</g>
+<!-- write -->
+<g id="node3" class="node">
+<title>write</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M438,-242C438,-242 344,-242 344,-242 338,-242 332,-236 332,-230 332,-230 332,-218 332,-218 332,-212 338,-206 344,-206 344,-206 438,-206 438,-206 444,-206 450,-212 450,-218 450,-218 450,-230 450,-230 450,-236 444,-242 438,-242"/>
+<text text-anchor="middle" x="391" y="-220.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">BEGIN · запись</text>
+</g>
+<!-- start&#45;&gt;write -->
+<g id="edge2" class="edge">
+<title>start&#45;&gt;write</title>
+<path fill="none" stroke="#52667c" d="M315.09,-267.97C327.4,-261 341.75,-252.88 354.64,-245.58"/>
+<polygon fill="#52667c" stroke="#52667c" points="355.95,-247.66 360.83,-242.08 353.53,-243.39 355.95,-247.66"/>
+</g>
+<!-- read_ops -->
+<g id="node4" class="node">
+<title>read_ops</title>
+<path fill="#edf4fc" stroke="transparent" d="M250,-180C250,-180 12,-180 12,-180 6,-180 0,-174 0,-168 0,-168 0,-82 0,-82 0,-76 6,-70 12,-70 12,-70 250,-70 250,-70 256,-70 262,-76 262,-82 262,-82 262,-168 262,-168 262,-174 256,-180 250,-180"/>
+<polygon fill="#edf4fc" stroke="transparent" points="0,-70 0,-180 262,-180 262,-70 0,-70"/>
+<text text-anchor="start" x="10" y="-161.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">get_link</text>
+<text text-anchor="start" x="10" y="-149.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Вернуть связь по ID</text>
+<text text-anchor="start" x="10" y="-119.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">search_links</text>
+<text text-anchor="start" x="10" y="-107.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Проверить исходную карточку</text>
+<text text-anchor="start" x="10" y="-95.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Выбрать связи с обоих концов</text>
+<text text-anchor="start" x="10" y="-83.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Убрать повтор по ID и применить роль</text>
+<polygon fill="#6b8aac" stroke="#6b8aac" points="0,-137 0,-137 262,-137 262,-137 0,-137"/>
+<polygon fill="none" stroke="#6b8aac" points="0,-70 0,-180 262,-180 262,-70 0,-70"/>
+</g>
+<!-- read&#45;&gt;read_ops -->
+<g id="edge3" class="edge">
+<title>read&#45;&gt;read_ops</title>
+<path fill="none" stroke="#52667c" d="M209.02,-205.66C203.21,-199.73 196.34,-192.71 189.13,-185.35"/>
+<polygon fill="#52667c" stroke="#52667c" points="190.74,-183.49 184.09,-180.21 187.24,-186.92 190.74,-183.49"/>
+</g>
+<!-- write_ops -->
+<g id="node5" class="node">
+<title>write_ops</title>
+<path fill="#edf4fc" stroke="transparent" d="M580.5,-180C580.5,-180 297.5,-180 297.5,-180 291.5,-180 285.5,-174 285.5,-168 285.5,-168 285.5,-82 285.5,-82 285.5,-76 291.5,-70 297.5,-70 297.5,-70 580.5,-70 580.5,-70 586.5,-70 592.5,-76 592.5,-82 592.5,-82 592.5,-168 592.5,-168 592.5,-174 586.5,-180 580.5,-180"/>
+<polygon fill="#edf4fc" stroke="transparent" points="285.5,-70 285.5,-180 592.5,-180 592.5,-70 285.5,-70"/>
+<text text-anchor="start" x="296" y="-161.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">create_link</text>
+<text text-anchor="start" x="370" y="-161.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46"> · новый кортеж и ID</text>
+<text text-anchor="start" x="296" y="-149.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">update_link</text>
+<text text-anchor="start" x="374" y="-149.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46"> · итоговый кортеж и прежний ID</text>
+<text text-anchor="start" x="296" y="-137.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Проверить пару, оба конца и точный дубль</text>
+<text text-anchor="start" x="341" y="-125.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Записать с ограничениями SQL</text>
+<text text-anchor="start" x="296" y="-95.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">delete_link</text>
+<text text-anchor="start" x="296" y="-83.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Найти и удалить связь</text>
+<polygon fill="#6b8aac" stroke="#6b8aac" points="286,-113 286,-113 593,-113 593,-113 286,-113"/>
+<polygon fill="none" stroke="#6b8aac" points="285.5,-70 285.5,-180 592.5,-180 592.5,-70 285.5,-70"/>
+</g>
+<!-- write&#45;&gt;write_ops -->
+<g id="edge4" class="edge">
+<title>write&#45;&gt;write_ops</title>
+<path fill="none" stroke="#52667c" d="M399.58,-205.66C402.35,-200.07 405.59,-193.52 409,-186.62"/>
+<polygon fill="#52667c" stroke="#52667c" points="411.27,-187.57 412.18,-180.21 406.88,-185.39 411.27,-187.57"/>
+</g>
+<!-- direction -->
+<g id="node6" class="node">
+<title>direction</title>
+<path fill="#e8f5ef" stroke="#49816b" d="M210.5,-44C210.5,-44 51.5,-44 51.5,-44 45.5,-44 39.5,-38 39.5,-32 39.5,-32 39.5,-12 39.5,-12 39.5,-6 45.5,0 51.5,0 51.5,0 210.5,0 210.5,0 216.5,0 222.5,-6 222.5,-12 222.5,-12 222.5,-32 222.5,-32 222.5,-38 216.5,-44 210.5,-44"/>
+<text text-anchor="middle" x="131" y="-25.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Связь или список</text>
+<text text-anchor="middle" x="131" y="-12.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">в исходном направлении</text>
+</g>
+<!-- read_ops&#45;&gt;direction -->
+<g id="edge5" class="edge">
+<title>read_ops&#45;&gt;direction</title>
+<path fill="none" stroke="#52667c" d="M131,-69.95C131,-63.49 131,-57.1 131,-51.22"/>
+<polygon fill="#52667c" stroke="#52667c" points="133.45,-51.07 131,-44.07 128.55,-51.07 133.45,-51.07"/>
+</g>
+<!-- commit -->
+<g id="node7" class="node">
+<title>commit</title>
+<path fill="#e8f5ef" stroke="#49816b" d="M549.5,-40C549.5,-40 328.5,-40 328.5,-40 322.5,-40 316.5,-34 316.5,-28 316.5,-28 316.5,-16 316.5,-16 316.5,-10 322.5,-4 328.5,-4 328.5,-4 549.5,-4 549.5,-4 555.5,-4 561.5,-10 561.5,-16 561.5,-16 561.5,-28 561.5,-28 561.5,-34 555.5,-40 549.5,-40"/>
+<text text-anchor="middle" x="439" y="-18.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">COMMIT → связь или удалённый ID</text>
+</g>
+<!-- write_ops&#45;&gt;commit -->
+<g id="edge6" class="edge">
+<title>write_ops&#45;&gt;commit</title>
+<path fill="none" stroke="#52667c" d="M439,-69.95C439,-61.96 439,-54.09 439,-47.14"/>
+<polygon fill="#52667c" stroke="#52667c" points="441.45,-47 439,-40 436.55,-47 441.45,-47"/>
+</g>
+</g>
+</svg>

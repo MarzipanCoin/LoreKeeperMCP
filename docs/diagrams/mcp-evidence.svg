@@ -1,0 +1,122 @@
+<!-- Generated from mcp-request-flowcharts.dot with Graphviz. -->
+<svg width="781pt" height="437pt"
+ viewBox="0.00 0.00 781.42 436.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="page0,1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 423.96)">
+<title>mcp&#45;evidence</title>
+<polygon fill="#ffffff" stroke="transparent" points="-12.96,12.96 -12.96,-423.96 768.46,-423.96 768.46,12.96 -12.96,12.96"/>
+<!-- input -->
+<g id="node1" class="node">
+<title>input</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M650.5,-411C650.5,-411 335.5,-411 335.5,-411 329.5,-411 323.5,-405 323.5,-399 323.5,-399 323.5,-379 323.5,-379 323.5,-373 329.5,-367 335.5,-367 335.5,-367 650.5,-367 650.5,-367 656.5,-367 662.5,-373 662.5,-379 662.5,-379 662.5,-399 662.5,-399 662.5,-405 656.5,-411 650.5,-411"/>
+<text text-anchor="middle" x="493" y="-392.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Ссылка или основание</text>
+<text text-anchor="middle" x="493" y="-379.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Для set_fact_basis проверить решение владельца</text>
+</g>
+<!-- lock -->
+<g id="node2" class="node">
+<title>lock</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M626,-340C626,-340 360,-340 360,-340 354,-340 348,-334 348,-328 348,-328 348,-316 348,-316 348,-310 354,-304 360,-304 360,-304 626,-304 626,-304 632,-304 638,-310 638,-316 638,-316 638,-328 638,-328 638,-334 632,-340 626,-340"/>
+<text text-anchor="middle" x="493" y="-318.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">BEGIN · защитить утверждение и субъект</text>
+</g>
+<!-- input&#45;&gt;lock -->
+<g id="edge1" class="edge">
+<title>input&#45;&gt;lock</title>
+<path fill="none" stroke="#52667c" d="M493,-366.72C493,-360.54 493,-353.75 493,-347.4"/>
+<polygon fill="#52667c" stroke="#52667c" points="495.45,-347.22 493,-340.22 490.55,-347.22 495.45,-347.22"/>
+</g>
+<!-- revision -->
+<g id="node3" class="node">
+<title>revision</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M453.5,-260.5C453.5,-260.5 276.5,-260.5 276.5,-260.5 270.5,-260.5 264.5,-254.5 264.5,-248.5 264.5,-248.5 264.5,-228.5 264.5,-228.5 264.5,-222.5 270.5,-216.5 276.5,-216.5 276.5,-216.5 453.5,-216.5 453.5,-216.5 459.5,-216.5 465.5,-222.5 465.5,-228.5 465.5,-228.5 465.5,-248.5 465.5,-248.5 465.5,-254.5 459.5,-260.5 453.5,-260.5"/>
+<text text-anchor="middle" x="365" y="-241.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Проверить expectedRevision</text>
+<text text-anchor="middle" x="365" y="-228.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">и актуальность привязки</text>
+</g>
+<!-- lock&#45;&gt;revision -->
+<g id="edge2" class="edge">
+<title>lock&#45;&gt;revision</title>
+<path fill="none" stroke="#52667c" d="M456.89,-303.87C449.2,-299.89 441.22,-295.49 434,-291 421.46,-283.21 408.32,-273.76 396.92,-265.1"/>
+<polygon fill="#52667c" stroke="#52667c" points="398.17,-262.97 391.12,-260.65 395.18,-266.86 398.17,-262.97"/>
+<text text-anchor="middle" x="502.5" y="-283" font-family="DejaVu Sans" font-size="10.00" fill="#344e69">Добавление или решение</text>
+</g>
+<!-- remove -->
+<g id="node6" class="node">
+<title>remove</title>
+<path fill="#edf4fc" stroke="#6b8aac" d="M743.5,-267C743.5,-267 500.5,-267 500.5,-267 494.5,-267 488.5,-261 488.5,-255 488.5,-255 488.5,-222 488.5,-222 488.5,-216 494.5,-210 500.5,-210 500.5,-210 743.5,-210 743.5,-210 749.5,-210 755.5,-216 755.5,-222 755.5,-222 755.5,-255 755.5,-255 755.5,-261 749.5,-267 743.5,-267"/>
+<text text-anchor="middle" x="622" y="-248.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">remove_fact_evidence</text>
+<text text-anchor="middle" x="622" y="-235.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Проверить принадлежность</text>
+<text text-anchor="middle" x="622" y="-222.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Удалить ссылку, если она не выбрана</text>
+</g>
+<!-- lock&#45;&gt;remove -->
+<g id="edge3" class="edge">
+<title>lock&#45;&gt;remove</title>
+<path fill="none" stroke="#52667c" d="M547.66,-303.86C556.12,-300.19 564.52,-295.92 572,-291 579.97,-285.76 587.64,-279.06 594.48,-272.23"/>
+<polygon fill="#52667c" stroke="#52667c" points="596.43,-273.74 599.54,-267 592.91,-270.33 596.43,-273.74"/>
+<text text-anchor="middle" x="611" y="-283" font-family="DejaVu Sans" font-size="10.00" fill="#344e69">Удаление</text>
+</g>
+<!-- stale -->
+<g id="node4" class="node">
+<title>stale</title>
+<path fill="#fff1ec" stroke="#b87966" d="M606.5,-36C606.5,-36 383.5,-36 383.5,-36 377.5,-36 371.5,-30 371.5,-24 371.5,-24 371.5,-12 371.5,-12 371.5,-6 377.5,0 383.5,0 383.5,0 606.5,0 606.5,0 612.5,0 618.5,-6 618.5,-12 618.5,-12 618.5,-24 618.5,-24 618.5,-30 612.5,-36 606.5,-36"/>
+<text text-anchor="middle" x="495" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">При устаревании → FACT_CHANGED</text>
+</g>
+<!-- revision&#45;&gt;stale -->
+<g id="edge5" class="edge">
+<title>revision&#45;&gt;stale</title>
+<path fill="none" stroke="#52667c" d="M391.76,-216.38C405.2,-204.71 420.94,-189.3 432,-173 460.36,-131.23 479.36,-74.71 488.56,-43.05"/>
+<polygon fill="#52667c" stroke="#52667c" points="490.92,-43.72 490.48,-36.31 486.21,-42.37 490.92,-43.72"/>
+<text text-anchor="middle" x="498.5" y="-115.5" font-family="DejaVu Sans" font-size="10.00" fill="#344e69">Отказ</text>
+</g>
+<!-- checked -->
+<g id="node5" class="node">
+<title>checked</title>
+<path fill="#edf4fc" stroke="transparent" d="M409,-173C409,-173 105,-173 105,-173 99,-173 93,-167 93,-161 93,-161 93,-75 93,-75 93,-69 99,-63 105,-63 105,-63 409,-63 409,-63 415,-63 421,-69 421,-75 421,-75 421,-161 421,-161 421,-167 415,-173 409,-173"/>
+<polygon fill="#edf4fc" stroke="transparent" points="93,-63 93,-173 421,-173 421,-63 93,-63"/>
+<text text-anchor="start" x="103" y="-154.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">add_fact_evidence</text>
+<text text-anchor="start" x="103" y="-142.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Найти документ и вставить ссылку</text>
+<text text-anchor="start" x="103" y="-112.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00" fill="#172e46">set_fact_basis</text>
+<text text-anchor="start" x="103" y="-100.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Документ → проверить принадлежность ссылки</text>
+<text text-anchor="start" x="103" y="-88.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Подтверждение → записать решение владельца</text>
+<text text-anchor="start" x="185" y="-76.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">null → снять основание</text>
+<polygon fill="#6b8aac" stroke="#6b8aac" points="93,-130 93,-130 421,-130 421,-130 93,-130"/>
+<polygon fill="none" stroke="#6b8aac" points="93,-63 93,-173 421,-173 421,-63 93,-63"/>
+</g>
+<!-- revision&#45;&gt;checked -->
+<g id="edge4" class="edge">
+<title>revision&#45;&gt;checked</title>
+<path fill="none" stroke="#52667c" d="M345.69,-216.31C335.94,-205.62 323.58,-192.05 311.2,-178.47"/>
+<polygon fill="#52667c" stroke="#52667c" points="312.8,-176.59 306.28,-173.07 309.18,-179.89 312.8,-176.59"/>
+<text text-anchor="middle" x="356" y="-189" font-family="DejaVu Sans" font-size="10.00" fill="#344e69">Допустимо</text>
+</g>
+<!-- commit -->
+<g id="node8" class="node">
+<title>commit</title>
+<path fill="#e8f5ef" stroke="#49816b" d="M336,-36C336,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 336,0 336,0 342,0 348,-6 348,-12 348,-12 348,-24 348,-24 348,-30 342,-36 336,-36"/>
+<text text-anchor="middle" x="174" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">COMMIT → ссылка, удалённый ID или утверждение</text>
+</g>
+<!-- checked&#45;&gt;commit -->
+<g id="edge6" class="edge">
+<title>checked&#45;&gt;commit</title>
+<path fill="none" stroke="#52667c" d="M211.13,-62.84C204.82,-55.38 198.64,-48.09 193.19,-41.66"/>
+<polygon fill="#52667c" stroke="#52667c" points="194.8,-39.77 188.41,-36.01 191.06,-42.94 194.8,-39.77"/>
+</g>
+<!-- selected -->
+<g id="node7" class="node">
+<title>selected</title>
+<path fill="#fff1ec" stroke="#b87966" d="M730,-140C730,-140 594,-140 594,-140 588,-140 582,-134 582,-128 582,-128 582,-108 582,-108 582,-102 588,-96 594,-96 594,-96 730,-96 730,-96 736,-96 742,-102 742,-108 742,-108 742,-128 742,-128 742,-134 736,-140 730,-140"/>
+<text text-anchor="middle" x="662" y="-121.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">Ссылка уже выбрана</text>
+<text text-anchor="middle" x="662" y="-108.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e46">EVIDENCE_SELECTED</text>
+</g>
+<!-- remove&#45;&gt;selected -->
+<g id="edge8" class="edge">
+<title>remove&#45;&gt;selected</title>
+<path fill="none" stroke="#52667c" d="M631.38,-209.72C637.75,-190.83 646.16,-165.93 652.55,-147"/>
+<polygon fill="#52667c" stroke="#52667c" points="654.89,-147.73 654.8,-140.32 650.24,-146.17 654.89,-147.73"/>
+<text text-anchor="middle" x="653.5" y="-189" font-family="DejaVu Sans" font-size="10.00" fill="#344e69">Отказ</text>
+</g>
+<!-- remove&#45;&gt;commit -->
+<g id="edge7" class="edge">
+<title>remove&#45;&gt;commit</title>
+<path fill="none" stroke="#52667c" d="M597.13,-209.72C587.96,-198.73 577.9,-185.7 570,-173 541.54,-127.24 562.49,-94.82 519,-63 511.24,-57.32 425.74,-46.39 341.8,-36.85"/>
+<polygon fill="#52667c" stroke="#52667c" points="341.96,-34.4 334.73,-36.05 341.41,-39.27 341.96,-34.4"/>
+</g>
+</g>
+</svg>
